@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vexus AI - Your Personal AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <span>Vexus <b>AI</b></span>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            <span>＋</span> New chat
+        </button>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <button class="nav-item active" data-view="chat">
+            <span>◈</span> AI Assistant
+        </button>
+
+        <button class="nav-item" data-view="images">
+            <span>▧</span> Image Studio
+        </button>
+
+        <div class="sidebar-label">AI SECTORS</div>
+
+        <button class="sector active" data-sector="general">
+            <span>✦</span> General AI
+        </button>
+
+        <button class="sector" data-sector="education">
+            <span>▤</span> Education
+        </button>
+
+        <button class="sector" data-sector="coding">
+            <span>⌘</span> Coding
+        </button>
+
+        <button class="sector" data-sector="business">
+            <span>◫</span> Business
+        </button>
+
+        <button class="sector" data-sector="creative">
+            <span>✧</span> Creative
+        </button>
+
+        <button class="sector" data-sector="travel">
+            <span>⌖</span> Travel
+        </button>
+
+        <button class="sector" data-sector="health">
+            <span>♡</span> Health
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-icon">V</div>
+                <div>
+                    <strong>Vexus AI</strong>
+                    <small>Personal AI Assistant</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <div class="top-title" id="topTitle">
+                Vexus AI Assistant
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                AI Online
+            </div>
+
+        </header>
+
+
+        <!-- CHAT VIEW -->
+
+        <section class="view active" id="chatView">
+
+            <div class="chat-area" id="chatArea">
+
+                <div class="welcome" id="welcome">
+
+                    <div class="welcome-logo">V</div>
+
+                    <h1>Welcome to <span>Vexus AI</span></h1>
+
+                    <p>
+                        Your personal AI assistant.
+                        What would you like to explore today?
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion"
+                                data-prompt="Explain photosynthesis with a simple example.">
+                            <span>▤</span>
+                            <strong>Learn something</strong>
+                            <small>Explain difficult concepts</small>
+                        </button>
+
+                        <button class="suggestion"
+                                data-prompt="Write a Python program to create a calculator.">
+                            <span>⌘</span>
+                            <strong>Write code</strong>
+                            <small>Build and debug projects</small>
+                        </button>
+
+                        <button class="suggestion"
+                                data-prompt="Give me a low-budget online business idea.">
+                            <span>◫</span>
+                            <strong>Explore business</strong>
+                            <small>Ideas and strategies</small>
+                        </button>
+
+                        <button class="suggestion"
+                                data-prompt="Create an Instagram caption about artificial intelligence.">
+                            <span>✧</span>
+                            <strong>Create content</strong>
+                            <small>Captions and creative ideas</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="messages" class="messages"></div>
+
+            </div>
+
+
+            <div class="composer-area">
+
+                <form id="chatForm" class="chat-form">
+
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Message Vexus AI..."
+                        autocomplete="off"
+                        required></textarea>
+
+                    <button type="submit" id="sendBtn">
+                        ↑
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    Vexus AI can make mistakes. Verify important information.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMAGE STUDIO -->
+
+        <section class="view" id="imagesView">
+
+            <div class="image-studio">
+
+                <div class="studio-heading">
+                    <span class="eyebrow">VEXUS CREATIVE TOOLS</span>
+                    <h1>Image Studio</h1>
+                    <p>Create original images or search existing images.</p>
+                </div>
+
+                <div class="image-panel">
+
+                    <div class="image-tabs">
+
+                        <button class="image-tab active"
+                                data-mode="generate">
+                            ✦ Generate
+                        </button>
+
+                        <button class="image-tab"
+                                data-mode="search">
+                            ◉ Search
+                        </button>
+
+                    </div>
+
+                    <label id="imageLabel">
+                        Describe the image you want to create
+                    </label>
+
+                    <textarea
+                        id="imagePrompt"
+                        rows="4"
+                        placeholder="A futuristic city at night, cinematic lighting..."></textarea>
+
+                    <div class="image-action-row">
+
+                        <small id="imageHint">
+                            Create original AI artwork
+                        </small>
+
+                        <button id="imageAction">
+                            <span id="imageActionText">
+                                Generate Image ↗
+                            </span>
+                        </button>
+
+                    </div>
+
+                    <p id="imageStatus" class="image-status"></p>
+
+                </div>
+
+                <div class="gallery-heading">
+                    <h2 id="galleryTitle">Your creations</h2>
+                    <small id="imageCredit">
+                        Generated images are created through OpenAI.
+                    </small>
+                </div>
+
+                <div class="image-gallery" id="imageGallery">
+
+                    <div class="empty-gallery">
+                        <div>▧</div>
+                        <p>Your images will appear here.</p>
+                        <small>Start by describing your image.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Markdown rendering and HTML sanitization -->
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<!-- Main application script -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
